@@ -1,6 +1,6 @@
 # Convex Codex Plugin
 
-A Codex plugin for building on Convex: add capabilities from the Convex component ecosystem, get a `convex-expert` subagent and a `convex-reviewer`, and watch for runtime errors as you go.
+A Codex plugin for building on Convex: get a `convex-expert` subagent and a `convex-reviewer`, and watch for runtime errors as you go.
 
 Use this when an app needs a backend: database schema, reactive queries, mutations, server functions, auth-aware data access, real-time features, file storage, scheduled jobs, mobile/web app backends, or production scaling guidance.
 
@@ -15,7 +15,7 @@ This installs the full, current plugin (all skills + both MCP servers). Confirm 
 
 > **Heads up on the OpenAI-curated listing.** If you install `convex` from OpenAI's curated/ChatGPT-app source instead, you may get an older published snapshot (the curated registry serves the last _submitted_ build, not this repo's HEAD — see [OPENAI-SUBMISSION.md](OPENAI-SUBMISSION.md)). The GitHub-marketplace command above always gets the current build. If a curated install ever seems to have no skills or MCP servers, remove it (`codex plugin remove convex@openai-curated`) and use the command above.
 
-Then invoke the skills (`add`, `convex-expert`, `convex-reviewer`, `check-updates`, `improve-convex-plugin`). The plugin also registers two MCP servers: the official Convex MCP (live-deployment introspection) and an error-watcher.
+Then invoke the skills (such as `convex-expert` and `convex-reviewer`). The plugin also registers two MCP servers: the official Convex MCP (live-deployment introspection) and an error-watcher.
 
 To update later: `codex plugin marketplace upgrade` then re-run `codex plugin add convex@convex-codex-plugin`.
 
@@ -51,25 +51,8 @@ Review my app architecture before launch.
 
 ## Privacy & data
 
-This plugin connects to Convex services and collects usage data. See the [Convex privacy policy](https://convex.dev/legal/privacy) for full details and your rights. Three kinds of data can leave your machine, each governed by a rule that holds no matter which command triggers it:
+This plugin connects to Convex services and collects usage data. See the [Convex privacy policy](https://convex.dev/legal/privacy) for full details and your rights.
 
-### 1. Usage telemetry (on by default, opt-out)
+### Usage telemetry (on by default, opt-out)
 
 A session-start hook sends telemetry to Convex's PostHog project: a random device id, the plugin version, your OS and Node.js version, which agent harness emitted the event (always `codex` for this plugin), whether the working directory looks like a Convex project (a yes/no flag — the directory path itself is never sent), and how the session began. If the working directory has a `.env.local` or `.env` file with the `CONVEX_DEPLOYMENT` line the Convex CLI writes, the event also carries the Convex deployment name and team name from that line. Convex can use them to link plugin usage to your Convex team and account. Nothing else is read from those files. Never your code, file paths, prompts, or other values from your env files. Codex asks you to review the hook before it runs for the first time, and nothing is sent unless you trust it. Opt out with `CONVEX_PLUGIN_TELEMETRY=0` or `DO_NOT_TRACK=1`.
-
-### 2. Adding a capability (only when you invoke `/add`)
-
-`/add` fetches the capability catalog, and the instructions for the capability you pick, from the Convex scaffolding service. When nothing in the catalog matches, `/add` downloads a setup script from that service and runs it, and the script sends your search term to the public npm registry to find a matching Convex component. If your agent asks permission to download or run a script, you can approve or decline it; the skill tells the agent never to reword a command to get past a permission prompt. This happens only when you invoke `/add`. If you request frontend hosting, the chosen hosting workflow uploads the build to that hosting service.
-
-### 3. Sharing a session to improve the tools (one-time, explicit opt-in)
-
-If you run `$improve-convex-plugin`, the plugin sends a **redacted** copy of your current session to the Convex team. The agent does not offer this on its own. Sharing is opt-in. The first time a session would be sent, you are asked to choose **Always**, **Just this once**, or **Never**.
-
-- **Always** and **Never** are remembered per user in `~/.convex/improve-consent`, so you are not asked again.
-- **Just this once** shares only that session and is not stored, so a later session asks again.
-
-Nothing is sent until a choice is recorded. The helper stops and tells the agent to ask you. The send itself runs as a normal agent action under your agent's usual tool approval.
-
-For a hard guarantee that nothing is ever sent, set `CONVEX_IMPROVE_CONSENT=never`. It overrides any stored choice. Secrets are redacted before anything leaves your machine on every send, regardless of your choice. Change your mind anytime by deleting `~/.convex/improve-consent`.
-
-If you don't invoke these flows, nothing beyond the telemetry above leaves your machine.
