@@ -1,6 +1,6 @@
 # Convex Codex Plugin
 
-A Codex plugin for building on Convex: scaffold a running app from one sentence and build it live, add capabilities from the Convex component ecosystem, get a `convex-expert` subagent and a `convex-reviewer`, and watch for runtime errors as you go.
+A Codex plugin for building on Convex: add capabilities from the Convex component ecosystem, get a `convex-expert` subagent and a `convex-reviewer`, and watch for runtime errors as you go.
 
 Use this when an app needs a backend: database schema, reactive queries, mutations, server functions, auth-aware data access, real-time features, file storage, scheduled jobs, mobile/web app backends, or production scaling guidance.
 
@@ -15,7 +15,7 @@ This installs the full, current plugin (all skills + both MCP servers). Confirm 
 
 > **Heads up on the OpenAI-curated listing.** If you install `convex` from OpenAI's curated/ChatGPT-app source instead, you may get an older published snapshot (the curated registry serves the last _submitted_ build, not this repo's HEAD — see [OPENAI-SUBMISSION.md](OPENAI-SUBMISSION.md)). The GitHub-marketplace command above always gets the current build. If a curated install ever seems to have no skills or MCP servers, remove it (`codex plugin remove convex@openai-curated`) and use the command above.
 
-Then invoke the skills (`quickstart`, `add`, `convex-expert`, `convex-reviewer`, `check-updates`, `improve-convex-plugin`). The plugin also registers two MCP servers: the official Convex MCP (live-deployment introspection) and an error-watcher.
+Then invoke the skills (`add`, `convex-expert`, `convex-reviewer`, `check-updates`, `improve-convex-plugin`). The plugin also registers two MCP servers: the official Convex MCP (live-deployment introspection) and an error-watcher.
 
 To update later: `codex plugin marketplace upgrade` then re-run `codex plugin add convex@convex-codex-plugin`.
 
@@ -57,9 +57,9 @@ This plugin connects to Convex services and collects usage data. See the [Convex
 
 A session-start hook sends telemetry to Convex's PostHog project: a random device id, the plugin version, your OS and Node.js version, which agent harness emitted the event (always `codex` for this plugin), whether the working directory looks like a Convex project (a yes/no flag — the directory path itself is never sent), and how the session began. If the working directory has a `.env.local` or `.env` file with the `CONVEX_DEPLOYMENT` line the Convex CLI writes, the event also carries the Convex deployment name and team name from that line. Convex can use them to link plugin usage to your Convex team and account. Nothing else is read from those files. Never your code, file paths, prompts, or other values from your env files. Codex asks you to review the hook before it runs for the first time, and nothing is sent unless you trust it. Opt out with `CONVEX_PLUGIN_TELEMETRY=0` or `DO_NOT_TRACK=1`.
 
-### 2. Building your app (only when you invoke a scaffolding flow)
+### 2. Adding a capability (only when you invoke `/add`)
 
-Flows that scaffold or extend an app (such as `quickstart` and `/add`) send the inputs you give them to the Convex scaffolding service so it can build for you — for example, the one-sentence idea you type is sent to the scaffolding endpoint, which uses it to write a setup guide for your app and deletes it after 24 hours. These flows also download and run setup scripts from that service. If your agent asks permission to download or run one, you can approve or decline it; the skills tell the agent never to reword a command to get past a permission prompt or safety check. This happens only when you invoke such a flow. The labs quickstart builds locally with legacy gateway publishing disabled. If you request frontend hosting, the chosen hosting workflow uploads the build to that hosting service.
+`/add` fetches the capability catalog, and the instructions for the capability you pick, from the Convex scaffolding service. When nothing in the catalog matches, `/add` downloads a setup script from that service and runs it, and the script sends your search term to the public npm registry to find a matching Convex component. If your agent asks permission to download or run a script, you can approve or decline it; the skill tells the agent never to reword a command to get past a permission prompt. This happens only when you invoke `/add`. If you request frontend hosting, the chosen hosting workflow uploads the build to that hosting service.
 
 ### 3. Sharing a session to improve the tools (one-time, explicit opt-in)
 
