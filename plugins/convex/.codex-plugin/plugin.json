@@ -1,6 +1,6 @@
 {
   "name": "convex",
-  "version": "1.20.0",
+  "version": "1.20.1",
   "description": "Get a reactive, type-safe backend with database, server functions, and scaling guidance — plus a convex-expert subagent, a convex-reviewer, and live error-watching.",
   "author": {
     "name": "Convex, Inc.",
